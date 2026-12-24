@@ -172,6 +172,22 @@
 .cal-hero .cal-hijri::before,.cal-detail .cal-hijri::before{content:"☾ ";color:#e8c268}
 .cal-hero .cal-hijri::after,.cal-detail .cal-hijri::after{content:" ✦";color:#e8c268}
 @media(max-width:699px){.cal-ext-day .dhijri{font-size:11px;padding:5px 3px;line-height:1.3}}
+/* cal-ext-title-left-v19: week title left of Sunday, not above the days */
+.cal-ext-row{display:grid;grid-template-columns:196px minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:stretch}
+.cal-ext-head{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;margin:0;min-width:0;padding:10px 4px 10px 2px;border-right:2px solid rgba(201,151,47,.45)}
+.cal-ext-title{overflow-wrap:anywhere}
+.cal-ext-range{line-height:1.35;overflow-wrap:anywhere}
+.cal-ext-tag{margin-left:0}
+.cal-ext-days{min-width:0}
+.cal-ext-detail{grid-column:1/-1;margin-top:0}
+@media(max-width:699px){
+ .cal-ext-row{grid-template-columns:94px minmax(0,1fr);column-gap:8px;row-gap:8px}
+ .cal-ext-head{gap:6px;margin:0;padding:6px 2px 6px 0}
+ .cal-ext-num{min-width:52px}
+ .cal-ext-title{font-size:16px;line-height:1.15}
+ .cal-ext-range{font-size:11px;width:auto}
+ .cal-ext-tag{font-size:10.5px;padding:3px 8px}
+}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
