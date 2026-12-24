@@ -561,6 +561,8 @@ body.on-splash{background:#081426}
 .hero-logo-face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .hero-logo-face::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 34%),radial-gradient(circle at 78% 84%,rgba(70,38,0,.34),rgba(70,38,0,0) 46%),linear-gradient(105deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%,rgba(60,32,0,.2));box-shadow:inset 0 0 26px rgba(80,45,0,.35)}
 .hero-logo-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.42),rgba(255,255,255,0) 36%);animation:fvLogoShade 6s linear infinite}
+
+.hero-logo-ball{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(242,179,61,.35))}
 @keyframes fvLogoSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @keyframes fvLogoShade{0%,100%{transform:scaleX(1);opacity:1}25%,75%{transform:scaleX(.06);opacity:.15}50%{transform:scaleX(1);opacity:1}}
 
@@ -6286,7 +6288,65 @@ function buildStandaloneHTML(title,bodyHTML,showAnswers){
    +".read-placeholder{border:3px dashed #c9cedb;border-radius:20px;padding:24px;text-align:center;color:#666}"
    +"@media print{.ws-page{page-break-after:always}.ws-page:last-child{page-break-after:auto}}"
    +"</style></head><body"+(showAnswers?" class='show-answers'":"")+">"
-   +"<div class='dl-title'>"+esc(title)+"</div>"+bodyHTML+"</body></html>";
+   +"<div class='dl-title'>"+esc(title)+"</div>"+bodyHTML+"
+<script>
+/* 3D ball logo: real sphere texture mapping, horizontal full spin */
+(function(){
+function makeBall(stage){ if(stage.getAttribute('data-ball'))return; stage.setAttribute('data-ball','1');
+  var img=stage.querySelector('.hero-logo-face img'); if(!img)return;
+  var src=img.src, im=new Image();
+  im.onload=function(){
+    var TW=1024,TH=512,tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
+    var t=tex.getContext('2d');
+    var g=t.createLinearGradient(0,0,0,TH);
+    g.addColorStop(0,'#7a5210');g.addColorStop(.18,'#0b2142');g.addColorStop(.5,'#12315e');g.addColorStop(.82,'#0b2142');g.addColorStop(1,'#7a5210');
+    t.fillStyle=g;t.fillRect(0,0,TW,TH);
+    t.fillStyle='rgba(242,179,61,.9)';t.fillRect(0,54,TW,5);t.fillRect(0,TH-59,TW,5);
+    t.fillStyle='rgba(255,220,140,.55)';
+    for(var i=0;i<140;i++){var x=(i*173)%TW,y=70+((i*97)%(TH-140));t.beginPath();t.arc(x,y,i%5?1.6:2.6,0,7);t.fill();}
+    [256,768].forEach(function(cx){
+      var r=196;t.save();t.beginPath();t.arc(cx,256,r,0,7);t.clip();
+      t.drawImage(im,cx-r,256-r,r*2,r*2);t.restore();
+      t.beginPath();t.arc(cx,256,r,0,7);t.lineWidth=7;t.strokeStyle='#f2b33d';t.stroke();
+    });
+    var td=t.getImageData(0,0,TW,TH).data;
+    var S=300,cv=document.createElement('canvas');cv.width=S;cv.height=S;cv.className='hero-logo-ball';
+    var inner=stage.querySelector('.hero-logo-inner'); if(inner)inner.style.display='none';
+    stage.appendChild(cv);
+    var ctx=cv.getContext('2d'),out=ctx.createImageData(S,S),od=out.data;
+    var map=[];
+    for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+      var nx=(x/(S-1))*2-1,ny=1-(y/(S-1))*2,d=nx*nx+ny*ny,idx=(y*S+x)*4;
+      if(d>1){map.push(null);continue;}
+      var nz=Math.sqrt(1-d),lon=Math.atan2(nx,nz),lat=Math.asin(Math.max(-1,Math.min(1,ny)));
+      var diff=Math.max(0,nx*-.45+ny*.55+nz*.7),spec=Math.pow(diff,18)*90;
+      map.push({idx:idx,u:(lon/(2*Math.PI))*TW,v:Math.floor((.5-lat/Math.PI)*(TH-1)),sh:.48+.62*diff,spec:spec});
+    }
+    var start=performance.now();
+    function frame(now){
+      if(!document.body.contains(cv))return;
+      var rot=((now-start)/7000)%1,shift=rot*TW;
+      for(var i=0;i<map.length;i++){var m=map[i];if(!m)continue;
+        var u=Math.floor(m.u+shift)%TW;if(u<0)u+=TW;
+        var si=(m.v*TW+u)*4;
+        od[m.idx]=Math.min(255,td[si]*m.sh+m.spec);
+        od[m.idx+1]=Math.min(255,td[si+1]*m.sh+m.spec);
+        od[m.idx+2]=Math.min(255,td[si+2]*m.sh+m.spec);
+        od[m.idx+3]=255;
+      }
+      ctx.putImageData(out,0,0);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+  im.src=src;
+}
+function init(){document.querySelectorAll('.hero-logo-spin').forEach(makeBall);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+new MutationObserver(function(){document.querySelectorAll('.hero-logo-spin:not([data-ball])').forEach(function(el){el.setAttribute('data-ball','1');makeBall(el);});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body></html>";
   /* embed the official school logo (and teacher photo) so the file
      is complete on its own, wherever it is opened */
   return embedAssets(html);
