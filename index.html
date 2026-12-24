@@ -563,6 +563,13 @@ body.on-splash{background:#081426}
 .hero-logo-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.42),rgba(255,255,255,0) 36%);animation:fvLogoShade 6s linear infinite}
 
 .hero-logo-ball{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(242,179,61,.35))}
+/* same 3D ball logo inside the pages: header, grades/subjects, index, lesson, calendar */
+.fv-inside-ball{display:block;border-radius:50%}
+.subjects-logo .fv-inside-ball,.logo-badge .fv-inside-ball{width:100%;height:100%}
+.subjects-logo .fv-inside-ball{filter:drop-shadow(0 8px 14px rgba(8,52,84,.35)) drop-shadow(0 0 10px rgba(242,179,61,.35))}
+.index-head .fv-inside-ball{width:52px;height:52px;flex:0 0 auto;border:2.5px solid var(--orange)}
+.cal-hero .fv-inside-ball{width:76px;height:76px;flex:0 0 auto;border:3px solid #f2b33d;background:#fff;position:relative;z-index:1}
+@media(max-width:699px){.cal-hero .fv-inside-ball{width:48px;height:48px}}
 @keyframes fvLogoSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @keyframes fvLogoShade{0%,100%{transform:scaleX(1);opacity:1}25%,75%{transform:scaleX(.06);opacity:.15}50%{transform:scaleX(1);opacity:1}}
 
@@ -9731,7 +9738,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("fv9")){sessionStorage.setItem("fv9","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("fv10")){sessionStorage.setItem("fv10","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
@@ -9746,63 +9753,103 @@ render();
 })();
 </script>
 <script>
-/* 3D ball logo: real sphere texture mapping, horizontal full spin */
+/* 3D ball logo everywhere: real sphere texture mapping, horizontal full spin.
+   Homepage hero keeps its seal texture; inside pages (header badge,
+   grades/subjects head, index, lesson banner, school calendar) use the
+   school logo. One animation loop; hidden/off-page balls are skipped.
+   Print worksheets keep the flat logo. */
 (function(){
-function makeBall(stage){ if(stage.getAttribute('data-ball'))return; stage.setAttribute('data-ball','1');
-  var img=stage.querySelector('.hero-logo-face img'); if(!img)return;
-  var src=img.src, im=new Image();
-  im.onload=function(){
-    var TW=1024,TH=512,tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
-    var t=tex.getContext('2d');
-    var g=t.createLinearGradient(0,0,0,TH);
-    g.addColorStop(0,'#7a5210');g.addColorStop(.18,'#0b2142');g.addColorStop(.5,'#12315e');g.addColorStop(.82,'#0b2142');g.addColorStop(1,'#7a5210');
-    t.fillStyle=g;t.fillRect(0,0,TW,TH);
-    t.fillStyle='rgba(242,179,61,.9)';t.fillRect(0,54,TW,5);t.fillRect(0,TH-59,TW,5);
-    t.fillStyle='rgba(242,179,61,.85)';t.fillRect(0,252,TW,8);
-    t.fillStyle='rgba(242,179,61,.35)';[0,512].forEach(function(x){t.fillRect(x,0,4,TH);});
-    t.fillStyle='rgba(255,220,140,.55)';
-    for(var i=0;i<140;i++){var x=(i*173)%TW,y=70+((i*97)%(TH-140));t.beginPath();t.arc(x,y,i%5?1.6:2.6,0,7);t.fill();}
-    [256,768].forEach(function(cx){
-      var r=158;t.save();t.beginPath();t.arc(cx,256,r,0,7);t.clip();
-      t.drawImage(im,cx-r,256-r,r*2,r*2);t.restore();
-      t.beginPath();t.arc(cx,256,r,0,7);t.lineWidth=7;t.strokeStyle='#f2b33d';t.stroke();
-    });
-    var td=t.getImageData(0,0,TW,TH).data;
-    var S=300,cv=document.createElement('canvas');cv.width=S;cv.height=S;cv.className='hero-logo-ball';
-    var inner=stage.querySelector('.hero-logo-inner'); if(inner)inner.style.display='none';
-    stage.appendChild(cv);
-    var ctx=cv.getContext('2d'),out=ctx.createImageData(S,S),od=out.data;
-    var map=[];
-    for(var y=0;y<S;y++)for(var x=0;x<S;x++){
-      var nx=(x/(S-1))*2-1,ny=1-(y/(S-1))*2,d=nx*nx+ny*ny,idx=(y*S+x)*4;
-      if(d>1){map.push(null);continue;}
-      var nz=Math.sqrt(1-d),lon=Math.atan2(nx,nz),lat=Math.asin(Math.max(-1,Math.min(1,ny)));
-      var diff=Math.max(0,nx*-.45+ny*.55+nz*.7),spec=Math.pow(diff,26)*150;
-      map.push({idx:idx,u:(lon/(2*Math.PI))*TW,v:Math.floor((.5-lat/Math.PI)*(TH-1)),sh:(.30+.82*diff)*(.42+.58*nz),spec:spec});
-    }
-    var start=performance.now();
-    function frame(now){
-      if(!document.body.contains(cv))return;
-      if(!stage.offsetWidth){requestAnimationFrame(frame);return;}
-      var rot=((now-start)/7000)%1,shift=256+rot*TW;
-      for(var i=0;i<map.length;i++){var m=map[i];if(!m)continue;
-        var u=Math.floor(m.u+shift)%TW;if(u<0)u+=TW;
-        var si=(m.v*TW+u)*4;
-        od[m.idx]=Math.min(255,td[si]*m.sh+m.spec);
-        od[m.idx+1]=Math.min(255,td[si+1]*m.sh+m.spec);
-        od[m.idx+2]=Math.min(255,td[si+2]*m.sh+m.spec);
-        od[m.idx+3]=255;
-      }
-      ctx.putImageData(out,0,0);
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  };
+var TW=1024,TH=512,balls=[],maps={},started=false,startT=0;
+var heroTex={td:null},insideTex={td:null};
+function buildTexture(im){
+  var tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
+  var t=tex.getContext('2d');
+  var g=t.createLinearGradient(0,0,0,TH);
+  g.addColorStop(0,'#7a5210');g.addColorStop(.18,'#0b2142');g.addColorStop(.5,'#12315e');g.addColorStop(.82,'#0b2142');g.addColorStop(1,'#7a5210');
+  t.fillStyle=g;t.fillRect(0,0,TW,TH);
+  t.fillStyle='rgba(242,179,61,.9)';t.fillRect(0,54,TW,5);t.fillRect(0,TH-59,TW,5);
+  t.fillStyle='rgba(242,179,61,.85)';t.fillRect(0,252,TW,8);
+  t.fillStyle='rgba(242,179,61,.35)';[0,512].forEach(function(x){t.fillRect(x,0,4,TH);});
+  t.fillStyle='rgba(255,220,140,.55)';
+  for(var i=0;i<140;i++){var x=(i*173)%TW,y=70+((i*97)%(TH-140));t.beginPath();t.arc(x,y,i%5?1.6:2.6,0,7);t.fill();}
+  [256,768].forEach(function(cx){
+    var r=158;t.save();t.beginPath();t.arc(cx,256,r,0,7);t.clip();
+    t.drawImage(im,cx-r,256-r,r*2,r*2);t.restore();
+    t.beginPath();t.arc(cx,256,r,0,7);t.lineWidth=7;t.strokeStyle='#f2b33d';t.stroke();
+  });
+  return t.getImageData(0,0,TW,TH).data;
+}
+function loadTex(src,slot){
+  if(!src||slot.loading)return;slot.loading=true;
+  var im=new Image();
+  im.onload=function(){slot.td=buildTexture(im);scan();};
   im.src=src;
 }
-function init(){document.querySelectorAll('.hero-logo-spin').forEach(makeBall);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-new MutationObserver(function(){document.querySelectorAll('.hero-logo-spin:not([data-ball])').forEach(makeBall);}).observe(document.documentElement,{childList:true,subtree:true});
+function mapFor(S){
+  if(maps[S])return maps[S];
+  var map=[];
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    var nx=(x/(S-1))*2-1,ny=1-(y/(S-1))*2,d=nx*nx+ny*ny,idx=(y*S+x)*4;
+    if(d>1)continue;
+    var nz=Math.sqrt(1-d),lon=Math.atan2(nx,nz),lat=Math.asin(Math.max(-1,Math.min(1,ny)));
+    var diff=Math.max(0,nx*-.45+ny*.55+nz*.7),spec=Math.pow(diff,26)*150;
+    map.push({idx:idx,u:(lon/(2*Math.PI))*TW,v:Math.floor((.5-lat/Math.PI)*(TH-1)),sh:(.30+.82*diff)*(.42+.58*nz),spec:spec});
+  }
+  maps[S]=map;return map;
+}
+function ballCanvas(S,cls,slot){
+  var cv=document.createElement('canvas');cv.width=S;cv.height=S;cv.className=cls;
+  cv.setAttribute('aria-hidden','true');
+  balls.push({cv:cv,ctx:cv.getContext('2d'),out:null,map:mapFor(S),slot:slot});
+  return cv;
+}
+function frame(now){
+  if(!startT)startT=now;
+  var rot=((now-startT)/7000)%1,shift=256+rot*TW;
+  balls=balls.filter(function(b){return document.body.contains(b.cv);});
+  balls.forEach(function(b){
+    if(!b.cv.offsetWidth||!b.slot.td)return;
+    if(!b.out)b.out=b.ctx.createImageData(b.cv.width,b.cv.height);
+    var od=b.out.data,td=b.slot.td;
+    for(var i=0;i<b.map.length;i++){var m=b.map[i];
+      var u=Math.floor(m.u+shift)%TW;if(u<0)u+=TW;
+      var si=(m.v*TW+u)*4;
+      od[m.idx]=Math.min(255,td[si]*m.sh+m.spec);
+      od[m.idx+1]=Math.min(255,td[si+1]*m.sh+m.spec);
+      od[m.idx+2]=Math.min(255,td[si+2]*m.sh+m.spec);
+      od[m.idx+3]=255;
+    }
+    b.ctx.putImageData(b.out,0,0);
+  });
+  requestAnimationFrame(frame);
+}
+function scan(){
+  var heroImg=document.querySelector('.hero-logo-face img');
+  if(heroImg)loadTex(heroImg.src,heroTex);
+  loadTex('logo.svg',insideTex);
+  if(heroTex.td)document.querySelectorAll('.hero-logo-spin:not([data-ball])').forEach(function(stage){
+    stage.setAttribute('data-ball','1');
+    var inner=stage.querySelector('.hero-logo-inner');if(inner)inner.style.display='none';
+    stage.appendChild(ballCanvas(300,'hero-logo-ball',heroTex));
+  });
+  if(!started&&(heroTex.td||insideTex.td)){started=true;requestAnimationFrame(frame);}
+  if(!insideTex.td)return;
+  document.querySelectorAll('.subjects-logo:not([data-ball])').forEach(function(el){
+    el.setAttribute('data-ball','1');el.innerHTML='';
+    el.appendChild(ballCanvas(180,'fv-inside-ball',insideTex));
+  });
+  var badge=document.getElementById('logoBadge');
+  if(badge&&!badge.getAttribute('data-ball')&&badge.querySelector('img')){
+    badge.setAttribute('data-ball','1');badge.innerHTML='';
+    badge.appendChild(ballCanvas(120,'fv-inside-ball',insideTex));
+  }
+  document.querySelectorAll('.index-head img,.cal-hero img,img.lesson-logo').forEach(function(img){
+    var cv=ballCanvas(160,(img.className?img.className+' ':'')+'fv-inside-ball',insideTex);
+    img.parentNode.replaceChild(cv,img);
+  });
+}
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
