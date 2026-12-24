@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="icon.svg?v=25" type="image/svg+xml" />
+<link rel="icon" href="icon.svg?v=27" type="image/svg+xml" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#071a38" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Future Vision" />
-<link rel="apple-touch-icon" href="icon.svg?v=25" />
+<link rel="apple-touch-icon" href="icon.svg?v=27" />
 
 <style>
 #bootSplash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-family:system-ui,sans-serif;color:#0b3d66}
@@ -10424,7 +10424,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv26")){fvReloaded=true;sessionStorage.setItem("fv26","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=26",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv27")){fvReloaded=true;sessionStorage.setItem("fv27","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=27",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
