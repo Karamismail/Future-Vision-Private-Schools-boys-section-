@@ -276,6 +276,17 @@
  .cal-chip .cd{font-size:12.5px!important}
  .cal-chip .ct{font-size:11.5px!important}
 }
+
+/* v26 START + grades logo colors */
+.start-btn,.hero-mobile-start{background:#06264d!important;color:#ffcf4d!important;border:1.5px solid #d4a017!important;box-shadow:0 10px 28px rgba(6,38,77,.55),0 0 0 3px rgba(212,160,23,.25),inset 0 0 0 1px rgba(255,207,77,.35)!important}
+.start-btn svg,.hero-mobile-start svg{color:#ffcf4d}
+.grade-grid{grid-auto-rows:1fr;align-items:stretch}
+.grade-card{aspect-ratio:1/1;min-height:0!important;height:100%;width:100%;box-sizing:border-box;justify-content:center;border:1.5px solid #d4a017!important;border-radius:18px;background:#06264d!important;color:#fff!important;box-shadow:0 8px 22px rgba(6,38,77,.35),inset 0 0 0 1px rgba(255,207,77,.25)!important;padding:12px 8px!important}
+.grade-card::after{background:rgba(212,160,23,.14)!important}
+.grade-card .g-label{color:#ffcf4d!important}
+.grade-card .g-num{color:#fff!important;font-size:clamp(44px,9vw,68px)!important}
+.grade-card .g-ar{color:#ffcf4d!important}
+.grade-card .g-sub,.grade-card .g-desc{color:#dbe7f5!important}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10413,7 +10424,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv25")){fvReloaded=true;sessionStorage.setItem("fv25","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=25",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv26")){fvReloaded=true;sessionStorage.setItem("fv26","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=26",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
