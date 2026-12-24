@@ -4,7 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0d5a8f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Future Vision" />
+<link rel="apple-touch-icon" href="icon.svg" />
+
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6223,7 +6231,23 @@ function buildStandaloneHTML(title,bodyHTML,showAnswers){
    +".read-placeholder{border:3px dashed #c9cedb;border-radius:20px;padding:24px;text-align:center;color:#666}"
    +"@media print{.ws-page{page-break-after:always}.ws-page:last-child{page-break-after:auto}}"
    +"</style></head><body"+(showAnswers?" class='show-answers'":"")+">"
-   +"<div class='dl-title'>"+esc(title)+"</div>"+bodyHTML+"</body></html>";
+   +"<div class='dl-title'>"+esc(title)+"</div>"+bodyHTML+"<script>
+(function(){
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  var deferred=null;
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
+  if(standalone)return;
+  var btn=document.createElement("button");
+  btn.type="button";btn.textContent="⬇ Install App";
+  btn.setAttribute("aria-label","Install App");
+  btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9999;display:none;background:#0d5a8f;color:#fff;border:2px solid #d4a017;border-radius:999px;padding:10px 18px;font:700 15px Nunito,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;min-height:44px";
+  document.body.appendChild(btn);
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;btn.style.display="block";});
+  btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display="none";});});
+  window.addEventListener("appinstalled",function(){btn.style.display="none";});
+})();
+</script>
+</body></html>";
   /* embed the official school logo (and teacher photo) so the file
      is complete on its own, wherever it is opened */
   return embedAssets(html);
