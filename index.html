@@ -113,7 +113,7 @@
 }
 @media print{.cal-week-open{display:none!important}.cal-chip .cal-expand-ic{display:none!important}}
 
-/* cal-extend-v15: Extend = all weeks stacked, each Sunday-Thursday */
+/* cal-extend-v16: Extend = all weeks stacked Sunday-Thursday, W# at start of each row */
 .cal-extend-btn{background:#081a30!important;color:#fff!important;border-color:#c9972f!important}
 .cal-extend-btn.on{background:#c9972f!important;color:#081a30!important}
 .cal-extended{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
@@ -130,7 +130,7 @@
 .cal-ext-row.midyear{background:linear-gradient(120deg,#35b6e8,#0d5a8f)}
 .cal-ext-row.summer{background:linear-gradient(120deg,#ffb03a,#f96d00)}
 .cal-ext-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:11px;min-width:0}
-.cal-ext-num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#081a30;color:#e8c268;border:2px solid #c9972f;font-weight:900;font-size:16px;flex:0 0 auto}
+.cal-ext-num{min-width:62px;height:44px;padding:0 14px;border-radius:999px;display:grid;place-items:center;background:#081a30;color:#e8c268;border:2px solid #c9972f;font-weight:900;font-size:19px;letter-spacing:.5px;flex:0 0 auto}
 .cal-ext-title{font-family:"Baloo 2","Nunito",sans-serif;font-size:25px;line-height:1.1}
 .cal-ext-range{font-weight:900;color:#5d6d7d}
 .cal-ext-row.brk .cal-ext-range{color:rgba(255,255,255,.92)}
@@ -146,7 +146,7 @@
 @media(max-width:699px){
  .cal-ext-row{padding:11px 10px;border-radius:18px}
  .cal-ext-head{gap:8px;margin-bottom:9px}
- .cal-ext-num{width:36px;height:36px;font-size:13px}
+ .cal-ext-num{min-width:50px;height:36px;padding:0 10px;font-size:15px}
  .cal-ext-title{font-size:20px}
  .cal-ext-range{font-size:12.5px;width:100%}
  .cal-ext-tag{margin-left:0;font-size:12px;padding:4px 10px}
@@ -9690,7 +9690,7 @@ function renderCalendar(openKey){
      +"' data-cal-key='"+b.key+"' aria-label='"
      +escAttr(b.name+", "+sub+(b.label?", "+b.label:""))+"'>"
      +"<span class='cal-ext-head'><span class='cal-ext-num'>"
-     +(b.kind==="week"?(b.week<10?"0":"")+b.week:"✦")+"</span>"
+     +(b.kind==="week"?"W"+b.week:"✦")+"</span>"
      +"<span class='cal-ext-title'>"+esc(b.name)
      +(b.ar?" · <span dir='rtl' lang='ar'>"+esc(b.ar)+"</span>":"")+"</span>"
      +"<span class='cal-ext-range'>"+esc(sub)
