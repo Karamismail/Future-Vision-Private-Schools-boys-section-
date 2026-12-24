@@ -112,6 +112,53 @@
  .cal-week-detail{font-size:15px;padding:9px 14px}.cal-week-nav button{padding:8px 16px}.cal-week-close{width:44px;height:44px}
 }
 @media print{.cal-week-open{display:none!important}.cal-chip .cal-expand-ic{display:none!important}}
+
+/* cal-extend-v15: Extend = all weeks stacked, each Sunday-Thursday */
+.cal-extend-btn{background:#081a30!important;color:#fff!important;border-color:#c9972f!important}
+.cal-extend-btn.on{background:#c9972f!important;color:#081a30!important}
+.cal-extended{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
+.cal-ext-row{appearance:none;text-align:left;font:inherit;cursor:pointer;width:100%;box-sizing:border-box;background:#fffdf7;color:#081a30;border:2px solid #e7d9b8;border-radius:22px;padding:14px 16px;box-shadow:0 8px 20px rgba(6,20,38,.10)}
+.cal-ext-row.sel{outline:3.5px solid #0d5a8f;outline-offset:-3.5px}
+.cal-ext-row.now{outline:4.5px solid #f2b33d;outline-offset:-4.5px}
+.cal-ext-row.past{opacity:.58}
+.cal-ext-row.exam{background:#fff3cf;border-color:#e8a93c}
+.cal-ext-row.holiday{background:#e3f6e8;border-color:#57b87e}
+.cal-ext-row.brk{color:#fff}
+.cal-ext-row.autumn{background:linear-gradient(150deg,#ff9e2c,#e86a00)}
+.cal-ext-row.ramadan{background:linear-gradient(150deg,#2fbf71,#128a47)}
+.cal-ext-row.hajj{background:linear-gradient(150deg,#35b6e8,#0f6fb4)}
+.cal-ext-row.midyear{background:linear-gradient(120deg,#35b6e8,#0d5a8f)}
+.cal-ext-row.summer{background:linear-gradient(120deg,#ffb03a,#f96d00)}
+.cal-ext-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:11px;min-width:0}
+.cal-ext-num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#081a30;color:#e8c268;border:2px solid #c9972f;font-weight:900;font-size:16px;flex:0 0 auto}
+.cal-ext-title{font-family:"Baloo 2","Nunito",sans-serif;font-size:25px;line-height:1.1}
+.cal-ext-range{font-weight:900;color:#5d6d7d}
+.cal-ext-row.brk .cal-ext-range{color:rgba(255,255,255,.92)}
+.cal-ext-tag{margin-left:auto;background:#081a30;color:#e8c268;border-radius:999px;padding:5px 14px;font-weight:900}
+.cal-ext-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cal-ext-day{background:#fff;color:#081a30;border:1.5px solid #e7d9b8;border-top:6px solid #c9972f;border-radius:16px;padding:11px 8px;text-align:center;min-width:0}
+.cal-ext-day.today{outline:3.5px solid #f2b33d;background:#fff3cf}
+.cal-ext-day .dow{font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;line-height:1.1;overflow-wrap:anywhere}
+.cal-ext-day .dnum{font-size:34px;font-weight:900;line-height:1.05;color:#0d2c4d}
+.cal-ext-day .dmon{font-size:13.5px;font-weight:900;color:#6d4d05;overflow-wrap:anywhere}
+.cal-ext-day .dhijri{font-size:11px;font-weight:800;color:#5d6d7d;overflow-wrap:anywhere}
+.cal-ext-detail{margin-top:11px;font-weight:800;line-height:1.35}
+@media(max-width:699px){
+ .cal-ext-row{padding:11px 10px;border-radius:18px}
+ .cal-ext-head{gap:8px;margin-bottom:9px}
+ .cal-ext-num{width:36px;height:36px;font-size:13px}
+ .cal-ext-title{font-size:20px}
+ .cal-ext-range{font-size:12.5px;width:100%}
+ .cal-ext-tag{margin-left:0;font-size:12px;padding:4px 10px}
+ .cal-ext-days{gap:6px}
+ .cal-ext-day{padding:8px 3px;border-radius:12px;border-top-width:5px}
+ .cal-ext-day .dow{font-size:13px}
+ .cal-ext-day .dnum{font-size:24px}
+ .cal-ext-day .dmon{font-size:10.5px}
+ .cal-ext-day .dhijri{display:none}
+ .cal-ext-detail{font-size:13px}
+}
+@media print{.cal-ext-row{break-inside:avoid;box-shadow:none}.cal-ext-row.past{opacity:1}}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9580,6 +9627,10 @@ function renderCalendar(openKey){
   if(!calZoom){try{calZoom=parseFloat(localStorage.getItem("fv-cal-zoom"))||1;}catch(e){calZoom=1;}}
   calZoom=Math.max(.7,Math.min(1.6,Math.round(calZoom*10)/10));
   state.calZoom=calZoom;
+  if(state.calExtended===undefined){
+    try{state.calExtended=localStorage.getItem("fv-cal-extended")==="1";}
+    catch(e){state.calExtended=false;}
+  }
   setPrintTitle("School Calendar 2026/2027 – Future Vision Private Schools – Term "+term);
   var chips=blocks.map(function(b){
     var now=st.current&&st.current.key===b.key;
@@ -9607,6 +9658,47 @@ function renderCalendar(openKey){
      +(b.label?"<span class='ct'>"+esc(b.label)+"</span>":"")
      +(b.kind==="after"?"<span class='cd'>"+esc(b.detail)+"</span>":"")
      +"</button>";
+  }).join("");
+  var extended=blocks.map(function(b){
+    var now=st.current&&st.current.key===b.key;
+    var past=today>b.spanEnd;
+    var sub=b.kind==="after"&&!b.end
+      ?"New year starts 22 Aug 2027":calRange(b.start,b.end);
+    var days="";
+    if(b.kind==="week"){
+      for(var di=0;di<5;di++){
+        var d=calAdd(b.start,di);
+        var isToday=today.getTime()===d.getTime();
+        days+="<span class='cal-ext-day"+(isToday?" today":"")+"'>"
+         +"<span class='dow'>"+CAL_DAYS[d.getDay()]+"</span><br>"
+         +"<span class='dnum'>"+d.getDate()+"</span><br>"
+         +"<span class='dmon'>"+CAL_MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+"</span>"
+         +(calHijri(d)?"<br><span class='dhijri'>"+esc(calHijri(d))+"</span>":"")
+         +(isToday?"<br><span class='dhijri'>● Today</span>":"")+"</span>";
+      }
+    }else{
+      var end=b.end||b.spanEnd;
+      var count=Math.max(1,Math.round((end-b.start)/86400000)+1);
+      days="<span class='cal-ext-day'><span class='dow'>Starts</span><br><span class='dnum'>"+b.start.getDate()+"</span><br><span class='dmon'>"+esc(calFmtFull(b.start))+"</span></span>"
+       +"<span class='cal-ext-day'><span class='dow'>Duration</span><br><span class='dnum'>"+count+"</span><br><span class='dmon'>days</span></span>"
+       +"<span class='cal-ext-day'><span class='dow'>Ends</span><br><span class='dnum'>"+end.getDate()+"</span><br><span class='dmon'>"+esc(calFmtFull(end))+"</span></span>"
+       +"<span class='cal-ext-day'><span class='dow'>Term</span><br><span class='dnum'>"+b.term+"</span><br><span class='dmon'>2026/2027</span></span>"
+       +"<span class='cal-ext-day'><span class='dow'>School</span><br><span class='dnum'>✦</span><br><span class='dmon'>Break</span></span>";
+    }
+    return "<button class='cal-ext-row "+b.cls+(past?" past":"")
+     +(b.key===sel.key?" sel":"")+(now?" now":"")
+     +"' data-cal-key='"+b.key+"' aria-label='"
+     +escAttr(b.name+", "+sub+(b.label?", "+b.label:""))+"'>"
+     +"<span class='cal-ext-head'><span class='cal-ext-num'>"
+     +(b.kind==="week"?(b.week<10?"0":"")+b.week:"✦")+"</span>"
+     +"<span class='cal-ext-title'>"+esc(b.name)
+     +(b.ar?" · <span dir='rtl' lang='ar'>"+esc(b.ar)+"</span>":"")+"</span>"
+     +"<span class='cal-ext-range'>"+esc(sub)
+     +(b.kind==="week"?" · Sunday–Thursday":"")+"</span>"
+     +(now?"<span class='cal-ext-tag'>● This week</span>"
+       :(b.label?"<span class='cal-ext-tag'>"+esc(b.label)+"</span>":""))
+     +"</span><span class='cal-ext-days'>"+days+"</span>"
+     +"<span class='cal-ext-detail'>"+esc(b.detail)+"</span></button>";
   }).join("");
   var hijri=calHijri(today);
   app.innerHTML="<div class='screen cal-screen'>"
@@ -9641,13 +9733,16 @@ function renderCalendar(openKey){
    +"<button id='calZoomOut' aria-label='Zoom out'>\u2212</button>"
    +"<button class='cal-zoom-lab' id='calZoomLab' aria-label='Reset zoom'>"+Math.round(calZoom*100)+"%</button>"
    +"<button id='calZoomIn' aria-label='Zoom in'>+</button></div>"
+   +"<button class='cal-tool cal-extend-btn"+(state.calExtended?" on":"")+"' id='calExtendBtn' aria-pressed='"+(state.calExtended?"true":"false")+"'>↕ Extend · <span dir='rtl' lang='ar'>"+(state.calExtended?"طي الأسابيع":"فك الأسابيع تحت بعضها")+"</span></button>"
    +"<button class='cal-tool cal-expand-btn' id='calExpandBtn'>⛶ Expand Week · <span dir='rtl' lang='ar'>فك الأسبوع بالعرض</span></button>"
    +"<button class='cal-tool gold' id='calOriginalBtn'>"
    +IC.book+" Original Pages</button>"
    +"<a class='cal-tool' href='about:blank#book-not-included' "
    +"download='School-Calendar-2026-2027.pdf'>"+IC.doc+" Download PDF</a>"
    +"</div>"
-   +"<div class='cal-grid'>"+chips+"</div>"
+   +(state.calExtended
+     ?"<div class='cal-extended'>"+extended+"</div>"
+     :"<div class='cal-grid'>"+chips+"</div>")
    +"<div class='cal-detail'><div class='cal-d-txt' id='calDetail'>"
    +calDetailHTML(sel)+"</div>"
    +"<div class='cal-legend' aria-hidden='true'>"
@@ -9785,6 +9880,13 @@ function renderCalendar(openKey){
     function(){setCalZoom(1);});
   document.getElementById("calOriginalBtn").addEventListener("click",
     function(){go("#/calendar/book/"+term);});
+  document.getElementById("calExtendBtn").addEventListener("click",
+    function(){
+      state.calExtended=!state.calExtended;
+      try{localStorage.setItem("fv-cal-extended",state.calExtended?"1":"0");}catch(e){}
+      try{history.replaceState(null,"",state.calExtended?"#/calendar/extend":"#/calendar");}catch(e){}
+      renderCalendar();
+    });
   document.getElementById("calExpandBtn").addEventListener("click",
     function(){var cur=sel;blocks.forEach(function(b){if(b.key===state.calSel)cur=b;});openCalWeek(Math.max(0,blocks.indexOf(cur)),true);});
   if(openKey){
@@ -9883,6 +9985,9 @@ function render(){
     if(parts[1]==="book"){
       state.route={name:"gb-book",book:"calendar"};
       renderCalendarBook(parseInt(parts[2],10)||1);
+    }else if(parts[1]==="extend"){
+      state.calExtended=true;
+      state.route={name:"calendar"};renderCalendar();
     }else if(parts[1]==="week"&&parts[2]){
       var wk=/^t([12])-/.exec(parts[2]);
       if(wk)state.calTerm=parseInt(wk[1],10);
