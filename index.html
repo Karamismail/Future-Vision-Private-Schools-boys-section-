@@ -65,6 +65,12 @@
  .cal-mon{font-size:9px;letter-spacing:.08em}
  .cal-hero h1{font-size:20px}
 }
+/* cal-zoom-v13: zoom in/out + bigger spinning logo ball inside calendar */
+.cal-zoom-wrap{width:100%;min-width:0}
+.cal-zoom-group{display:inline-flex;align-items:center;background:#081a30;border:1.5px solid #c9972f;border-radius:999px;overflow:hidden;flex:0 0 auto}
+.cal-zoom-group button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-weight:900;font-size:20px;line-height:1;width:44px;height:44px;cursor:pointer}
+.cal-zoom-group button:active{background:rgba(232,194,104,.35)}
+.cal-zoom-group .cal-zoom-lab{width:auto;min-width:62px;font-size:14px;color:#e8c268;padding:0 4px}
 @media print{
  .cal-screen{height:auto;max-height:none;overflow:visible!important}
  .cal-detail{position:static}
@@ -2358,7 +2364,7 @@ html,body,#app,.splash{max-width:var(--app-w,100vw);overflow-x:clip}
 .cal-hero{background:radial-gradient(560px 260px at 92% -40%,rgba(232,194,104,.38),transparent 62%),radial-gradient(420px 240px at -8% 130%,rgba(46,120,190,.45),transparent 60%),linear-gradient(125deg,#061426,#0a2748 58%,#10365e);border:1.5px solid rgba(232,194,104,.75);border-radius:26px;padding:22px 26px;box-shadow:0 24px 50px rgba(6,20,38,.35)}
 .cal-hero::before{content:"";position:absolute;right:110px;top:-120px;width:260px;height:260px;border:1.5px solid rgba(232,194,104,.35);border-radius:50%;pointer-events:none}
 .cal-hero::after{right:-70px;top:-110px;width:250px;height:250px;background:transparent;border:1.5px solid rgba(255,255,255,.14)}
-.cal-hero img,.cal-hero canvas.fv-inside-ball{width:84px;height:84px;flex:0 0 auto;border-radius:50%;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cal-hero img,.cal-hero canvas.fv-inside-ball{width:112px;height:112px;flex:0 0 auto;border-radius:50%;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .cal-kicker{font-weight:900;letter-spacing:.22em;font-size:11.5px;color:var(--gold2);text-transform:uppercase;margin-bottom:5px}
 .cal-hero h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:.01em}
 .cal-hero h1 .cal-ar{color:var(--gold2)}
@@ -2421,7 +2427,7 @@ html,body,#app,.splash{max-width:var(--app-w,100vw);overflow-x:clip}
 @media(max-width:900px){.cal-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:699px){
  .cal-hero{padding:16px 18px;border-radius:22px;gap:13px}
- .cal-hero img,.cal-hero canvas.fv-inside-ball{width:58px;height:58px}
+ .cal-hero img,.cal-hero canvas.fv-inside-ball{width:74px;height:74px}
  .cal-kicker{font-size:9.5px;letter-spacing:.16em}
  .cal-hero h1{font-size:23px}
  .cal-hero .cal-today{font-size:11px;padding:4px 10px}
@@ -9533,6 +9539,10 @@ function renderCalendar(){
     sel=(st.current&&st.current.term===term)?st.current:blocks[0];
     state.calSel=sel.key;
   }
+  var calZoom=state.calZoom;
+  if(!calZoom){try{calZoom=parseFloat(localStorage.getItem("fv-cal-zoom"))||1;}catch(e){calZoom=1;}}
+  calZoom=Math.max(.7,Math.min(1.6,Math.round(calZoom*10)/10));
+  state.calZoom=calZoom;
   setPrintTitle("School Calendar 2026/2027 – Future Vision Private Schools – Term "+term);
   var chips=blocks.map(function(b){
     var now=st.current&&st.current.key===b.key;
@@ -9569,6 +9579,7 @@ function renderCalendar(){
    +"<span dir='rtl' lang='ar'>كل الصفوف</span></button>"
    +"<button class='pill back-pill' id='calBackSubjects'>‹ Grade 3 Subjects · "
    +"<span dir='rtl' lang='ar'>المواد</span></button></div>"
+   +"<div class='cal-zoom-wrap' id='calZoomWrap' style='zoom:"+calZoom+"'>"
    +"<section class='cal-hero'>"
    +"<img src='logo.svg' alt='Future Vision Private Schools logo' width='76' height='76'>"
    +"<div class='cal-hero-txt'><div class='cal-kicker'>Future Vision · International Section</div><h1>School Calendar 2026/2027 "
@@ -9588,6 +9599,10 @@ function renderCalendar(){
    +"<button data-cal-term='2' class='"+(term===2?"on":"")
    +"'>Term 2<small>17 Jan – 24 Jun 2027</small></button></div>"
    +"<span class='cal-spacer'></span>"
+   +"<div class='cal-zoom-group' role='group' aria-label='Calendar zoom'>"
+   +"<button id='calZoomOut' aria-label='Zoom out'>\u2212</button>"
+   +"<button class='cal-zoom-lab' id='calZoomLab' aria-label='Reset zoom'>"+Math.round(calZoom*100)+"%</button>"
+   +"<button id='calZoomIn' aria-label='Zoom in'>+</button></div>"
    +"<button class='cal-tool gold' id='calOriginalBtn'>"
    +IC.book+" Original Pages</button>"
    +"<a class='cal-tool' href='about:blank#book-not-included' "
@@ -9599,7 +9614,7 @@ function renderCalendar(){
    +"<div class='cal-legend' aria-hidden='true'>"
    +"<i class='lg-exam'>Exams</i><i class='lg-hol'>Holiday</i>"
    +"<i class='lg-brk'>Break</i><i class='lg-now'>This week</i></div></div>"
-   +"</div>";
+   +"</div></div>";
   document.getElementById("calBackSplash").addEventListener("click",
     function(){go("#/");});
   document.getElementById("calBackGrades").addEventListener("click",
@@ -9625,6 +9640,21 @@ function renderCalendar(){
         =calDetailHTML(found);
     });
   });
+  function setCalZoom(z){
+    z=Math.max(.7,Math.min(1.6,Math.round(z*10)/10));
+    state.calZoom=z;
+    try{localStorage.setItem("fv-cal-zoom",String(z));}catch(e){}
+    var w=document.getElementById("calZoomWrap");
+    if(w)w.style.zoom=z;
+    var lab=document.getElementById("calZoomLab");
+    if(lab)lab.textContent=Math.round(z*100)+"%";
+  }
+  document.getElementById("calZoomIn").addEventListener("click",
+    function(){setCalZoom(state.calZoom+.1);});
+  document.getElementById("calZoomOut").addEventListener("click",
+    function(){setCalZoom(state.calZoom-.1);});
+  document.getElementById("calZoomLab").addEventListener("click",
+    function(){setCalZoom(1);});
   document.getElementById("calOriginalBtn").addEventListener("click",
     function(){go("#/calendar/book/"+term);});
 }
