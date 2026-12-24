@@ -75,6 +75,43 @@
  .cal-screen{height:auto;max-height:none;overflow:visible!important}
  .cal-detail{position:static}
 }
+
+/* cal-week-expand-v14: expand each week alone in a wide landscape view */
+.cal-chip{position:relative}
+.cal-chip .cal-expand-ic{position:absolute;top:8px;right:9px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#081a30;color:#e8c268;border:1.5px solid #c9972f;font-size:17px;font-weight:900;line-height:1;z-index:2;box-shadow:0 6px 14px rgba(6,20,38,.22)}
+.cal-chip .cal-top{padding-right:34px}
+.cal-expand-btn{background:#081a30!important;color:#fff!important;border-color:#c9972f!important}
+.cal-week-open{position:fixed;inset:0;z-index:9999;background:rgba(4,18,34,.96);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:"Nunito","Tajawal",sans-serif}
+.cal-week-card{width:min(1180px,96vw);max-height:94dvh;aspect-ratio:16/9;background:linear-gradient(150deg,#0d2c4d,#081a30 62%);border:2px solid #c9972f;border-radius:30px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:clamp(18px,3vw,38px);box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(12px,2vh,22px);overflow:auto}
+.cal-week-head{display:flex;align-items:center;gap:18px;min-width:0}
+.cal-week-logo{width:clamp(58px,8vw,92px);height:clamp(58px,8vw,92px);border-radius:50%;object-fit:cover;border:3px solid #e8c268;background:#fff;flex:0 0 auto}
+.cal-week-title{flex:1;min-width:0}
+.cal-week-kicker{color:#e8c268;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(11px,1.4vw,15px)}
+.cal-week-title h2{font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(34px,6vw,72px);line-height:1;margin:2px 0;color:#fff}
+.cal-week-dates{font-size:clamp(16px,2.3vw,27px);font-weight:900;color:#d7e5f2}
+.cal-week-pill{display:inline-block;margin-top:8px;background:#e8c268;color:#081a30;border-radius:999px;padding:5px 16px;font-weight:900;font-size:clamp(13px,1.8vw,19px)}
+.cal-week-close,.cal-week-nav button{appearance:none;border:2px solid #c9972f;background:#fff;color:#081a30;border-radius:999px;font:inherit;font-weight:900;cursor:pointer}
+.cal-week-close{width:52px;height:52px;font-size:27px;flex:0 0 auto}
+.cal-week-days{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.4vw,16px);flex:1;min-height:0}
+.cal-week-day{background:#fffdf7;color:#081a30;border:2px solid #e7d9b8;border-top:7px solid #c9972f;border-radius:22px;padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;text-align:center}
+.cal-week-day.today{outline:4px solid #e8c268;background:#fff3cf}
+.cal-week-day .dow{font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(19px,2.7vw,34px);line-height:1.05}
+.cal-week-day .dnum{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1;color:#0d2c4d}
+.cal-week-day .dmon{font-size:clamp(14px,2vw,22px);font-weight:900;color:#6d4d05}
+.cal-week-day .dhijri{font-size:clamp(11px,1.4vw,16px);font-weight:800;color:#5d6d7d;overflow-wrap:anywhere}
+.cal-week-detail{font-size:clamp(16px,2.2vw,25px);font-weight:800;line-height:1.35;color:#eef5fb;background:rgba(255,255,255,.08);border:1.5px solid rgba(232,194,104,.55);border-radius:20px;padding:14px 20px}
+.cal-week-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cal-week-nav button{padding:12px 22px;font-size:clamp(15px,2vw,20px)}
+.cal-week-nav button:disabled{opacity:.35;cursor:default}
+.cal-week-count{color:#e8c268;font-weight:900;font-size:clamp(14px,2vw,19px)}
+@media (orientation:portrait) and (max-width:760px){
+ .cal-week-open{padding:8px}
+ .cal-week-card{width:calc(100dvh - 16px);height:calc(100dvw - 16px);max-height:none;aspect-ratio:auto;flex:0 0 auto;transform:rotate(90deg);border-radius:24px;padding:16px 20px;gap:10px}
+ .cal-week-title h2{font-size:38px}.cal-week-dates{font-size:17px}.cal-week-logo{width:56px;height:56px}
+ .cal-week-day{border-radius:16px;padding:10px}.cal-week-day .dow{font-size:20px}.cal-week-day .dnum{font-size:38px}.cal-week-day .dmon{font-size:14px}
+ .cal-week-detail{font-size:15px;padding:9px 14px}.cal-week-nav button{padding:8px 16px}.cal-week-close{width:44px;height:44px}
+}
+@media print{.cal-week-open{display:none!important}.cal-chip .cal-expand-ic{display:none!important}}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9528,7 +9565,7 @@ function calDetailHTML(b){
    +"<span>"+esc(dates)+" · "+esc(b.detail)
    +(hijri?" · Hijri start: "+esc(hijri):"")+"</span>";
 }
-function renderCalendar(){
+function renderCalendar(openKey){
   var st=calStatus(),today=calToday();
   var term=state.calTerm||st.term;
   state.calTerm=term;
@@ -9553,6 +9590,7 @@ function renderCalendar(){
      +(b.key===sel.key?" sel":"")+(now?" now":"")
      +"' data-cal-key='"+b.key+"' aria-label='"
      +escAttr(b.name+", "+sub+(b.label?", "+b.label:""))+"'>"
+     +"<span class='cal-expand-ic' title='Expand this week · فك الأسبوع بالعرض' aria-hidden='true'>⛶</span>"
      +"<span class='cal-top'><span class='cal-num'>"
      +(b.kind==="week"?(b.week<10?"0":"")+b.week:"✦")+"</span>"
      +"<span class='cal-mon'>"+CAL_MONTHS[b.start.getMonth()]+" "
@@ -9603,6 +9641,7 @@ function renderCalendar(){
    +"<button id='calZoomOut' aria-label='Zoom out'>\u2212</button>"
    +"<button class='cal-zoom-lab' id='calZoomLab' aria-label='Reset zoom'>"+Math.round(calZoom*100)+"%</button>"
    +"<button id='calZoomIn' aria-label='Zoom in'>+</button></div>"
+   +"<button class='cal-tool cal-expand-btn' id='calExpandBtn'>⛶ Expand Week · <span dir='rtl' lang='ar'>فك الأسبوع بالعرض</span></button>"
    +"<button class='cal-tool gold' id='calOriginalBtn'>"
    +IC.book+" Original Pages</button>"
    +"<a class='cal-tool' href='about:blank#book-not-included' "
@@ -9629,7 +9668,7 @@ function renderCalendar(){
     });
   });
   app.querySelectorAll("[data-cal-key]").forEach(function(chip){
-    chip.addEventListener("click",function(){
+    chip.addEventListener("click",function(ev){
       var key=chip.getAttribute("data-cal-key"),found=null;
       blocks.forEach(function(b){if(b.key===key)found=b;});
       if(!found)return;
@@ -9638,8 +9677,97 @@ function renderCalendar(){
         c.classList.toggle("sel",c===chip);});
       document.getElementById("calDetail").innerHTML
         =calDetailHTML(found);
+      if(ev.target&&ev.target.closest&&ev.target.closest(".cal-expand-ic"))
+        openCalWeek(blocks.indexOf(found),true);
+    });
+    chip.addEventListener("dblclick",function(){
+      var key=chip.getAttribute("data-cal-key"),found=null;
+      blocks.forEach(function(b){if(b.key===key)found=b;});
+      if(found)openCalWeek(blocks.indexOf(found),true);
     });
   });
+  function openCalWeek(startIdx,autoFs){
+    var idx=startIdx;
+    var old=document.getElementById("calWeekOpen");
+    if(old)old.remove();
+    var ov=document.createElement("div");
+    ov.className="cal-week-open";ov.id="calWeekOpen";
+    ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+    document.body.appendChild(ov);
+    function dayCard(d){
+      var isToday=calToday().getTime()===d.getTime();
+      return "<div class='cal-week-day"+(isToday?" today":"")+"'>"
+       +"<div class='dow'>"+CAL_DAYS[d.getDay()]+"</div>"
+       +"<div class='dnum'>"+d.getDate()+"</div>"
+       +"<div class='dmon'>"+CAL_MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+"</div>"
+       +(calHijri(d)?"<div class='dhijri'>"+esc(calHijri(d))+"</div>":"")
+       +(isToday?"<div class='dhijri'>● Today</div>":"")+"</div>";
+    }
+    function draw(){
+      var b=blocks[idx];if(!b)return;
+      state.calSel=b.key;
+      app.querySelectorAll("[data-cal-key]").forEach(function(c){
+        c.classList.toggle("sel",c.getAttribute("data-cal-key")===b.key);});
+      var det=document.getElementById("calDetail");
+      if(det)det.innerHTML=calDetailHTML(b);
+      try{history.replaceState(null,"","#/calendar/week/"+b.key);}catch(e){}
+      var days="";
+      if(b.kind==="week"){
+        for(var i=0;i<5;i++)days+=dayCard(calAdd(b.start,i));
+      }else{
+        var end=b.end||b.spanEnd;
+        var count=Math.max(1,Math.round((end-b.start)/86400000)+1);
+        days=dayCard(b.start)
+         +"<div class='cal-week-day'><div class='dow'>Duration</div><div class='dnum'>"+count+"</div><div class='dmon'>days</div></div>"
+         +dayCard(end)
+         +"<div class='cal-week-day'><div class='dow'>Term</div><div class='dnum'>"+b.term+"</div><div class='dmon'>2026/2027</div></div>"
+         +"<div class='cal-week-day'><div class='dow'>School</div><div class='dnum'>✦</div><div class='dmon'>Break</div></div>";
+      }
+      var title=b.kind==="week"?"Week "+b.week:b.name;
+      var dates=b.kind==="after"&&!b.end
+        ?"After the final exams · new school year Sunday 22 August 2027"
+        :calFmtFull(b.start)+" – "+calFmtFull(b.end);
+      ov.innerHTML="<div class='cal-week-card'>"
+       +"<div class='cal-week-head'><img class='cal-week-logo' src='logo.svg' alt=''>"
+       +"<div class='cal-week-title'><div class='cal-week-kicker'>Future Vision · Term "+b.term+" · School Calendar 2026/2027</div>"
+       +"<h2>"+esc(title)+(b.ar?" · <span dir='rtl' lang='ar'>"+esc(b.ar)+"</span>":"")+"</h2>"
+       +"<div class='cal-week-dates'>"+esc(dates)+"</div>"
+       +(b.label?"<span class='cal-week-pill'>"+esc(b.label)+"</span>":"")
+       +"</div><button class='cal-week-close' id='calWeekClose' aria-label='Close expanded week'>✕</button></div>"
+       +"<div class='cal-week-days'>"+days+"</div>"
+       +"<div class='cal-week-detail'>"+esc(b.detail)+"</div>"
+       +"<div class='cal-week-nav'><button id='calWeekPrev'"+(idx<=0?" disabled":"")+">‹ Previous</button>"
+       +"<span class='cal-week-count'>"+(idx+1)+" / "+blocks.length+"</span>"
+       +"<button id='calWeekNext'"+(idx>=blocks.length-1?" disabled":"")+">Next ›</button></div></div>";
+      document.getElementById("calWeekClose").addEventListener("click",close);
+      document.getElementById("calWeekPrev").addEventListener("click",function(){if(idx>0){idx--;draw();}});
+      document.getElementById("calWeekNext").addEventListener("click",function(){if(idx<blocks.length-1){idx++;draw();}});
+    }
+    function onKey(e){
+      if(e.key==="Escape")close();
+      else if(e.key==="ArrowRight"&&idx<blocks.length-1){idx++;draw();}
+      else if(e.key==="ArrowLeft"&&idx>0){idx--;draw();}
+    }
+    function close(){
+      document.removeEventListener("keydown",onKey);
+      ov.remove();
+      try{history.replaceState(null,"","#/calendar");}catch(e){}
+      try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+      try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+    }
+    ov.addEventListener("click",function(e){if(e.target===ov)close();});
+    document.addEventListener("keydown",onKey);
+    draw();
+    if(autoFs){
+      try{
+        var pr=ov.requestFullscreen?ov.requestFullscreen():null;
+        if(pr&&pr.then)pr.then(function(){
+          try{if(screen.orientation&&screen.orientation.lock)
+            screen.orientation.lock("landscape").catch(function(){});}catch(e){}
+        }).catch(function(){});
+      }catch(e){}
+    }
+  }
   function setCalZoom(z){
     z=Math.max(.7,Math.min(1.6,Math.round(z*10)/10));
     state.calZoom=z;
@@ -9657,6 +9785,13 @@ function renderCalendar(){
     function(){setCalZoom(1);});
   document.getElementById("calOriginalBtn").addEventListener("click",
     function(){go("#/calendar/book/"+term);});
+  document.getElementById("calExpandBtn").addEventListener("click",
+    function(){var cur=sel;blocks.forEach(function(b){if(b.key===state.calSel)cur=b;});openCalWeek(Math.max(0,blocks.indexOf(cur)),true);});
+  if(openKey){
+    var oi=-1;
+    blocks.forEach(function(b,i){if(b.key===openKey)oi=i;});
+    if(oi>=0)openCalWeek(oi,false);
+  }
 }
 function renderCalendarBook(page){
   var book=GB_BOOKS.calendar;
@@ -9748,6 +9883,11 @@ function render(){
     if(parts[1]==="book"){
       state.route={name:"gb-book",book:"calendar"};
       renderCalendarBook(parseInt(parts[2],10)||1);
+    }else if(parts[1]==="week"&&parts[2]){
+      var wk=/^t([12])-/.exec(parts[2]);
+      if(wk)state.calTerm=parseInt(wk[1],10);
+      state.calSel=parts[2];
+      state.route={name:"calendar"};renderCalendar(parts[2]);
     }else{
       state.route={name:"calendar"};renderCalendar();
     }
