@@ -188,6 +188,42 @@
  .cal-ext-range{font-size:11px;width:auto}
  .cal-ext-tag{font-size:10.5px;padding:3px 8px}
 }
+/* cal-ext-narrow-days-v20: narrower days, no spaces between them */
+.cal-extended{gap:6px}
+.cal-ext-row{grid-template-columns:158px minmax(0,1fr);column-gap:0;row-gap:6px;padding:8px;border-radius:16px}
+.cal-ext-head{padding:6px 8px 6px 2px;gap:6px}
+.cal-ext-title{font-size:21px}
+.cal-ext-days{gap:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.cal-ext-day{padding:7px 2px;border-radius:0;border-left-width:0}
+.cal-ext-day:first-child{border-left-width:1.5px;border-radius:12px 0 0 12px}
+.cal-ext-day:last-child{border-radius:0 12px 12px 0}
+.cal-ext-day .dow{font-size:16px}
+.cal-ext-day .dnum{font-size:28px}
+.cal-ext-day .dmon{font-size:12px}
+.cal-ext-day .dhijri{margin-top:5px;padding:4px 2px;font-size:12px}
+.cal-ext-detail{padding:2px 4px 0}
+.cal-week-days{gap:0}
+.cal-week-day{border-radius:0;border-left-width:0;padding:clamp(10px,1.6vw,18px) 4px}
+.cal-week-day:first-child{border-left-width:2px;border-radius:22px 0 0 22px}
+.cal-week-day:last-child{border-radius:0 22px 22px 0}
+@media(max-width:699px){
+ .cal-extended{gap:4px}
+ .cal-ext-row{grid-template-columns:80px minmax(0,1fr);column-gap:0;row-gap:4px;padding:5px;border-radius:13px}
+ .cal-ext-head{padding:4px 5px 4px 0;gap:4px}
+ .cal-ext-num{min-width:46px;height:32px;padding:0 7px;font-size:14px}
+ .cal-ext-title{font-size:14px}
+ .cal-ext-range{font-size:10px}
+ .cal-ext-tag{font-size:9.5px;padding:2px 6px}
+ .cal-ext-days{gap:0}
+ .cal-ext-day{padding:5px 1px;border-radius:0}
+ .cal-ext-day:first-child{border-radius:9px 0 0 9px}
+ .cal-ext-day:last-child{border-radius:0 9px 9px 0}
+ .cal-ext-day .dow{font-size:11px}
+ .cal-ext-day .dnum{font-size:20px}
+ .cal-ext-day .dmon{font-size:9.5px}
+ .cal-ext-day .dhijri{margin-top:3px;padding:3px 1px;font-size:9.5px;line-height:1.2}
+ .cal-ext-detail{font-size:12px}
+}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
