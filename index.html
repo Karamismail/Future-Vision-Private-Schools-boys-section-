@@ -98,7 +98,7 @@
 .cal-week-day .dow{font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(19px,2.7vw,34px);line-height:1.05}
 .cal-week-day .dnum{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1;color:#0d2c4d}
 .cal-week-day .dmon{font-size:clamp(14px,2vw,22px);font-weight:900;color:#6d4d05}
-.cal-week-day .dhijri{font-size:clamp(11px,1.4vw,16px);font-weight:800;color:#5d6d7d;overflow-wrap:anywhere}
+.cal-week-day .dhijri{font-size:clamp(11px,1.4vw,16px);font-weight:900;color:#0b7a3e;overflow-wrap:anywhere}
 .cal-week-detail{font-size:clamp(16px,2.2vw,25px);font-weight:800;line-height:1.35;color:#eef5fb;background:rgba(255,255,255,.08);border:1.5px solid rgba(232,194,104,.55);border-radius:20px;padding:14px 20px}
 .cal-week-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cal-week-nav button{padding:12px 22px;font-size:clamp(15px,2vw,20px)}
@@ -141,7 +141,7 @@
 .cal-ext-day .dow{font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;line-height:1.1;overflow-wrap:anywhere}
 .cal-ext-day .dnum{font-size:34px;font-weight:900;line-height:1.05;color:#0d2c4d}
 .cal-ext-day .dmon{font-size:13.5px;font-weight:900;color:#6d4d05;overflow-wrap:anywhere}
-.cal-ext-day .dhijri{font-size:11px;font-weight:800;color:#5d6d7d;overflow-wrap:anywhere}
+.cal-ext-day .dhijri{font-size:11px;font-weight:900;color:#0b7a3e;overflow-wrap:anywhere}
 .cal-ext-detail{margin-top:11px;font-weight:800;line-height:1.35}
 @media(max-width:699px){
  .cal-ext-row{padding:11px 10px;border-radius:18px}
@@ -155,10 +155,14 @@
  .cal-ext-day .dow{font-size:13px}
  .cal-ext-day .dnum{font-size:24px}
  .cal-ext-day .dmon{font-size:10.5px}
- .cal-ext-day .dhijri{display:none}
+ .cal-ext-day .dhijri{display:block;font-size:9px;line-height:1.25;color:#0b7a3e}
  .cal-ext-detail{font-size:13px}
 }
 @media print{.cal-ext-row{break-inside:avoid;box-shadow:none}.cal-ext-row.past{opacity:1}}
+/* cal-hijri-green-v17: Hijri dates in green everywhere in calendar */
+.cal-hijri{color:#0b7a3e!important;font-weight:900}
+.cal-hero .cal-hijri{color:#35d07f!important}
+.cal-detail .cal-hijri{color:#0b7a3e!important}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9610,7 +9614,7 @@ function calDetailHTML(b){
       :b.name+" · Term "+b.term)
    +(b.ar?" · <span dir='rtl' lang='ar'>"+esc(b.ar)+"</span>":"")+"</b>"
    +"<span>"+esc(dates)+" · "+esc(b.detail)
-   +(hijri?" · Hijri start: "+esc(hijri):"")+"</span>";
+   +(hijri?" · <span class='cal-hijri'>Hijri start: "+esc(hijri)+"</span>":"")+"</span>";
 }
 function renderCalendar(openKey){
   var st=calStatus(),today=calToday();
@@ -9673,7 +9677,7 @@ function renderCalendar(openKey){
          +"<span class='dow'>"+CAL_DAYS[d.getDay()]+"</span><br>"
          +"<span class='dnum'>"+d.getDate()+"</span><br>"
          +"<span class='dmon'>"+CAL_MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+"</span>"
-         +(calHijri(d)?"<br><span class='dhijri'>"+esc(calHijri(d))+"</span>":"")
+         +(calHijri(d)?"<br><span class='dhijri cal-hijri'>"+esc(calHijri(d))+"</span>":"")
          +(isToday?"<br><span class='dhijri'>● Today</span>":"")+"</span>";
       }
     }else{
@@ -9715,7 +9719,7 @@ function renderCalendar(openKey){
    +"<div class='cal-hero-txt'><div class='cal-kicker'>Future Vision · International Section</div><h1>School Calendar 2026/2027 "
    +"<span class='cal-ar' dir='rtl' lang='ar'>التقويم المدرسي</span></h1>"
    +"<div class='cal-today'>Today: "+esc(calFmtFull(today))
-   +(hijri?" · "+esc(hijri):"")
+   +(hijri?" · <span class='cal-hijri'>"+esc(hijri)+"</span>":"")
    +" · Future Vision Private Schools</div>"
    +"<div class='cal-status'>"+esc(st.line)+"</div></div>"
    +(st.pill?"<div class='cal-count'><div class='cc-lab'>"
@@ -9795,7 +9799,7 @@ function renderCalendar(openKey){
        +"<div class='dow'>"+CAL_DAYS[d.getDay()]+"</div>"
        +"<div class='dnum'>"+d.getDate()+"</div>"
        +"<div class='dmon'>"+CAL_MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+"</div>"
-       +(calHijri(d)?"<div class='dhijri'>"+esc(calHijri(d))+"</div>":"")
+       +(calHijri(d)?"<div class='dhijri cal-hijri'>"+esc(calHijri(d))+"</div>":"")
        +(isToday?"<div class='dhijri'>● Today</div>":"")+"</div>";
     }
     function draw(){
