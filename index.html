@@ -20,6 +20,55 @@
 #bootSplash p{margin:0;font-weight:700;color:#37617f}
 #bootSplash .boot-spin{width:38px;height:38px;border-radius:50%;border:5px solid #bcdcf2;border-top-color:#0d5a8f;animation:bootspin .8s linear infinite}
 @keyframes bootspin{to{transform:rotate(360deg)}}
+
+/* ===== cal-full-v12: calendar shows completely (scrollable + responsive) =====
+   19 weeks + breaks + after-block cannot fit one fixed screen, so the
+   calendar screen itself scrolls vertically instead of clipping. */
+.cal-screen{height:100%;max-height:100%;overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-gutter:stable;
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+ padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.cal-screen>*{flex:0 0 auto;min-width:0;max-width:100%}
+.cal-screen .portal-back-row{flex-wrap:wrap}
+.cal-hero{flex-wrap:wrap;min-width:0}
+.cal-hero-txt{flex:1 1 260px;min-width:0}
+.cal-hero h1,.cal-hero .cal-today,.cal-hero .cal-status{overflow-wrap:anywhere}
+.cal-count{flex:0 1 auto;min-width:0}
+.cal-tools{flex-wrap:wrap;row-gap:10px;min-width:0}
+.cal-term-toggle{max-width:100%;flex-wrap:wrap}
+.cal-term-toggle button{flex:1 1 auto;min-width:0}
+.cal-tool{white-space:normal;text-align:center}
+.cal-grid{flex:none!important;min-height:0;width:100%;min-width:0}
+.cal-chip{min-width:0;min-height:104px}
+.cal-chip .cw,.cal-chip .cd,.cal-chip .ct{overflow-wrap:anywhere;white-space:normal}
+.cal-detail{flex-wrap:wrap;position:sticky;bottom:10px;z-index:5}
+.cal-detail .cal-d-txt{min-width:0;flex:1 1 240px}
+@media(max-width:1100px){.cal-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.cal-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:699px){
+ .cal-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .cal-chip{min-height:96px;padding:11px 12px}
+ .cal-hero{padding:14px 16px}
+ .cal-tools{gap:8px}
+ .cal-term-toggle{width:100%}
+ .cal-term-toggle button{padding:8px 10px}
+ .cal-tool{flex:1 1 140px;justify-content:center}
+ .cal-detail{bottom:8px}
+ .cal-legend{display:flex}
+}
+@media(max-width:380px){
+ .cal-grid{gap:7px}
+ .cal-chip{min-height:90px;padding:10px}
+ .cal-chip .cw{font-size:15px}
+ .cal-chip .cd{font-size:10.5px}
+ .cal-num{width:29px;height:29px;font-size:12.5px}
+ .cal-mon{font-size:9px;letter-spacing:.08em}
+ .cal-hero h1{font-size:20px}
+}
+@media print{
+ .cal-screen{height:auto;max-height:none;overflow:visible!important}
+ .cal-detail{position:static}
+}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9830,7 +9879,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("fv11")){sessionStorage.setItem("fv11","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!sessionStorage.getItem("fv12")){sessionStorage.setItem("fv12","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
