@@ -9571,12 +9571,20 @@ function calRange(s,e){
   return s.getDate()+"–"+calFmt(e);
 }
 function calHijri(d){
-  var locs=["en-u-ca-islamic-umalqura","en-u-ca-islamic","ar-SA-u-ca-islamic-umalqura"];
+  /* Build the name from the numeric Hijri month ourselves: some Android
+     browsers render month:"long" with Gregorian month names and a "BC"
+     era (e.g. "March 10, 1448 BC" for 10 Rabi' I 1448 AH). */
+  var names=["Muharram","Safar","Rabi\u02bf I","Rabi\u02bf II","Jumada I","Jumada II","Rajab","Sha\u02bfban","Ramadan","Shawwal","Dhu\u02bbl-Qi\u02bfdah","Dhu\u02bbl-Hijjah"];
+  var locs=["en-u-ca-islamic-umalqura","en-u-ca-islamic"];
   for(var i=0;i<locs.length;i++){
     try{
-      var out=new Intl.DateTimeFormat(locs[i],
-        {day:"numeric",month:"long",year:"numeric"}).format(d);
-      if(out&&/\d/.test(out))return out;
+      var parts=new Intl.DateTimeFormat(locs[i],
+        {day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d);
+      var p={};
+      for(var k=0;k<parts.length;k++)p[parts[k].type]=parts[k].value;
+      var hd=parseInt(p.day,10),hm=parseInt(p.month,10),hy=parseInt(p.year,10);
+      if(hd>=1&&hd<=30&&hm>=1&&hm<=12&&hy>1300)
+        return hd+" "+names[hm-1]+" "+hy+" AH";
     }catch(e){}
   }
   /* Arithmetic (Kuwaiti) fallback so Hijri never disappears */
@@ -10234,7 +10242,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv21")){fvReloaded=true;sessionStorage.setItem("fv21","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv22")){fvReloaded=true;sessionStorage.setItem("fv22","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=22",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
