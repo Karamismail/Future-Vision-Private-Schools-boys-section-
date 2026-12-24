@@ -159,10 +159,19 @@
  .cal-ext-detail{font-size:13px}
 }
 @media print{.cal-ext-row{break-inside:avoid;box-shadow:none}.cal-ext-row.past{opacity:1}}
-/* cal-hijri-green-v17: Hijri dates in green everywhere in calendar */
-.cal-hijri{color:#0b7a3e!important;font-weight:900}
-.cal-hero .cal-hijri{color:#35d07f!important}
-.cal-detail .cal-hijri{color:#0b7a3e!important}
+/* cal-hijri-clear-decorated-v18: Hijri dates clearer + decorated green/gold badge */
+.cal-hijri{color:#075c2c!important;font-weight:900;letter-spacing:.2px}
+.cal-hero .cal-hijri{color:#7dffb8!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.cal-detail .cal-hijri{color:#075c2c!important}
+.cal-ext-day .dhijri,.cal-week-day .dhijri{display:block;margin-top:7px;padding:6px 7px;border-radius:999px;background:#e2f7e9;border:1.5px solid #c9972f;box-shadow:inset 0 0 0 2px #fff,0 3px 8px rgba(11,122,62,.16);color:#075c2c!important;font-size:13.5px;line-height:1.3}
+.cal-week-day .dhijri{font-size:clamp(13px,1.7vw,18px);padding:8px 10px}
+.cal-ext-day .dhijri::before,.cal-week-day .dhijri::before{content:"☾ ";color:#b8860b;font-size:1.15em}
+.cal-ext-day .dhijri::after,.cal-week-day .dhijri::after{content:" ✦";color:#b8860b}
+.cal-hero .cal-hijri,.cal-detail .cal-hijri{display:inline-block;padding:3px 12px;border-radius:999px;border:1.5px solid #c9972f;background:rgba(226,247,233,.16)}
+.cal-detail .cal-hijri{background:#e2f7e9}
+.cal-hero .cal-hijri::before,.cal-detail .cal-hijri::before{content:"☾ ";color:#e8c268}
+.cal-hero .cal-hijri::after,.cal-detail .cal-hijri::after{content:" ✦";color:#e8c268}
+@media(max-width:699px){.cal-ext-day .dhijri{font-size:11px;padding:5px 3px;line-height:1.3}}
 </style>
 <title>Future Vision Private Schools International Section</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
