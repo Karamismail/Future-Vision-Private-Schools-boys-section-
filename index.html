@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="icon.svg?v=27" type="image/svg+xml" />
+<link rel="icon" href="icon.svg?v=28" type="image/svg+xml" />
 <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#071a38" />
+<meta name="theme-color" content="#1a0130" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Future Vision" />
-<link rel="apple-touch-icon" href="icon.svg?v=27" />
+<link rel="apple-touch-icon" href="icon.svg?v=28" />
 
 <style>
 #bootSplash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-family:system-ui,sans-serif;color:#0b3d66}
@@ -2777,6 +2777,45 @@ html,body,#app,.splash{max-width:var(--app-w,100vw);overflow-x:clip}
  .cal-detail b{font-size:19px!important}
  .cal-detail span{font-size:15px!important}
 }
+</style>
+
+<style id="motion-glass-v28">
+/* Motion Glass — whole platform (screen only; print stays readable) */
+:root{--mg-plum:#1a0130;--mg-violet:#9a3fd0;--mg-lilac:#f2aaf0;--mg-check:#c995ff;--mg-aub:#22063f;--mg-glass:rgba(58,18,92,.62);--mg-glass2:rgba(255,255,255,.14);--mg-edge:rgba(242,170,240,.55)}
+html{background:var(--mg-plum)}
+body.portal{background:radial-gradient(ellipse 90% 55% at 50% -5%,rgba(154,63,208,.75),rgba(26,1,48,0) 62%),linear-gradient(180deg,#2b064d 0%,var(--mg-plum) 55%,#120024 100%)!important;color:#fff;min-height:100dvh}
+body.portal::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 18%,transparent 0 34vmin,rgba(242,170,240,.20) 34.2vmin,transparent 34.7vmin),radial-gradient(circle at 50% 18%,transparent 0 42vmin,rgba(201,149,255,.14) 42.2vmin,transparent 42.8vmin)}
+body.portal .top,body.portal .wrap{position:relative;z-index:1}
+body.portal .top{background:rgba(34,6,63,.72)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--mg-edge)!important;box-shadow:0 10px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+body.portal .htitle,body.portal .htitle b,body.portal .htitle span{color:#fff!important}
+body.portal .hbtn,body.portal .rbtn,body.portal .show-ans,body.portal .v7{background:var(--mg-glass2)!important;color:#fff!important;border:1px solid var(--mg-edge)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.35)}
+body.portal .screen,body.portal .splash,body.portal .grades-screen,body.portal .cal-screen,body.portal .ela-screen,body.portal .soc-screen,body.portal .frs-screen,body.portal .gb-screen,body.portal .dlr-screen,body.portal .read-screen,body.portal .writing-screen,body.portal .video-screen,body.portal .soon-screen{background:transparent!important;color:#fff}
+body.portal .card,body.portal .hub-card,body.portal .subject-card,body.portal .term-card,body.portal .lesson-card,body.portal .la-section-card,body.portal .games-box,body.portal .q-card,body.portal .meaning-card,body.portal .word-card,body.portal .write-card,body.portal .intro-panel,body.portal .song-panel,body.portal .soon-box,body.portal .soon-panel,body.portal .upload-card,body.portal .index-panel,body.portal .sheet,body.portal .cal-hero,body.portal .cal-detail,body.portal .subject-hero,body.portal .hub-hero,body.portal .lesson-banner,body.portal .writing-panel,body.portal .def-box,body.portal .para-box,body.portal .yourturn-card{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(154,63,208,.28) 45%,rgba(34,6,63,.72))!important;color:#fff!important;border:1px solid var(--mg-edge)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -18px 30px rgba(26,1,48,.35)!important}
+body.portal .card *,body.portal .hub-card *,body.portal .subject-card *,body.portal .term-card *,body.portal .lesson-card *,body.portal .games-box *,body.portal .q-card *,body.portal .index-panel *,body.portal .sheet *{color:inherit}
+body.portal h1,body.portal h2,body.portal h3,body.portal .sec-title,body.portal .subject-name,body.portal .g-label,body.portal .cal-hero h1{color:#fff!important;text-shadow:0 2px 14px rgba(154,63,208,.65)}
+body.portal p,body.portal .lead,body.portal .sub,body.portal .g-sub,body.portal .subject-sub,body.portal .g-desc,body.portal .meta,body.portal .cal-sub,body.portal .cal-status{color:#f3e2ff!important}
+body.portal .btn,body.portal button.btn,body.portal .opt-btn,body.portal .chip-btn,body.portal .mini-btn,body.portal .cal-tool,body.portal .cal-term-toggle button,body.portal .play-btn,body.portal .tab,body.portal .pill,body.portal .index-quick,body.portal .send-opt,body.portal .speed-btn,body.portal .bar-btn,body.portal .vk-btn,body.portal .fs-btn{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(154,63,208,.55))!important;color:#fff!important;border:1px solid var(--mg-edge)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(0,0,0,.35)!important}
+body.portal .btn:active,body.portal .opt-btn:active,body.portal .grade-card:active,body.portal .subject-card:active{transform:scale(.98)}
+body.portal .opt-btn.good,body.portal .opt-btn.right{background:linear-gradient(145deg,#2ee66b,#0d8a3e)!important;color:#fff!important}
+body.portal .opt-btn.bad,body.portal .opt-btn.wrong{background:linear-gradient(145deg,#ff5a5a,#c21807)!important;color:#fff!important}
+body.portal input,body.portal textarea,body.portal select,body.portal .edit-input,body.portal .index-search{background:rgba(26,1,48,.72)!important;color:#fff!important;border:1px solid var(--mg-edge)!important;backdrop-filter:blur(10px)}
+body.portal input::placeholder,body.portal textarea::placeholder{color:#e9d5ff!important}
+/* Hero + START + grades: keep logo colours, add glass sheen */
+body.portal .hero-design-wrap,body.portal .hero-mobile-wrap,body.portal .splash-photo{border:1px solid var(--mg-edge)!important;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px rgba(154,63,208,.18),inset 0 1px 0 rgba(255,255,255,.5)!important}
+body.portal .start-btn,body.portal .hero-mobile-start{background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(6,38,77,.88) 45%)!important;color:#ffb400!important;border:1.5px solid #ffb400!important;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 34px rgba(0,0,0,.5)!important}
+body.portal .grade-card{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(6,38,77,.92) 48%)!important;border:1.5px solid #ffb400!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 38px rgba(0,0,0,.48)!important;backdrop-filter:blur(12px)}
+body.portal .splash-cal,body.portal .hero-actions .btn{border-radius:999px!important}
+/* Calendar: glass frame, vivid solid days + green Hijri preserved */
+body.portal .cal-chip,body.portal .cal-ext-row,body.portal .cal-week-day{border-color:rgba(242,170,240,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px rgba(0,0,0,.35)!important}
+body.portal .cal-hijri,body.portal .dhijri{color:#fff!important;background:#0d7a35!important}
+body.portal .overlay,body.portal .index-scrim{background:rgba(26,1,48,.62)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.portal #bootSplash{color:#fff!important;background:transparent}
+body.portal #bootSplash p{color:#f3e2ff!important}
+body.portal #toast{background:rgba(34,6,63,.88)!important;color:#fff!important;border:1px solid var(--mg-edge)!important;backdrop-filter:blur(14px)}
+@keyframes mgRise{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+body.portal .screen,body.portal .splash{animation:mgRise .45s cubic-bezier(.2,.9,.25,1.15)}
+@media (prefers-reduced-motion:reduce){body.portal .screen,body.portal .splash{animation:none}}
+@media print{body.portal{background:#fff!important;color:#000}body.portal::before{display:none}body.portal .top{display:none!important}}
 </style>
 </head>
 <body class="portal">
@@ -10424,7 +10463,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv27")){fvReloaded=true;sessionStorage.setItem("fv27","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=27",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv28")){fvReloaded=true;sessionStorage.setItem("fv28","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=28",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
