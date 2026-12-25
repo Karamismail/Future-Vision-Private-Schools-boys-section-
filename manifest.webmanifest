@@ -12,13 +12,13 @@
   "lang": "en",
   "icons": [
     {
-      "src": "icon.svg?v=30",
+      "src": "icon.svg?v=31",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon.svg?v=30",
+      "src": "icon.svg?v=31",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
