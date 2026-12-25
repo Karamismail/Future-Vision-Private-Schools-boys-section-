@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="icon.svg?v=29" type="image/svg+xml" />
+<link rel="icon" href="icon.svg?v=30" type="image/svg+xml" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#071a38" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Future Vision" />
-<link rel="apple-touch-icon" href="icon.svg?v=29" />
+<link rel="apple-touch-icon" href="icon.svg?v=30" />
 
 <style>
 #bootSplash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-family:system-ui,sans-serif;color:#0b3d66}
@@ -2779,7 +2779,7 @@ html,body,#app,.splash{max-width:var(--app-w,100vw);overflow-x:clip}
 }
 </style>
 
-<style id="motion-glass-v29">
+<style id="motion-glass-v30">
 /* Motion Glass navy/gold — whole platform (screen only; print stays readable) */
 :root{--mg-navy:#071a38;--mg-gold:#ffb400;--mg-gold2:#ffd25a;--mg-sky:#7fc4ff;--mg-navy2:#06264d;--mg-glass:rgba(6,38,77,.62);--mg-glass2:rgba(255,255,255,.14);--mg-edge:rgba(255,180,0,.60)}
 html{background:var(--mg-navy)}
@@ -10463,7 +10463,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv29")){fvReloaded=true;sessionStorage.setItem("fv29","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=29",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv30")){fvReloaded=true;sessionStorage.setItem("fv30","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=30",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;
@@ -10577,5 +10577,70 @@ scan();
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="fv-fullscreen-back-v30">
+#fvBackArrow{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));z-index:10001;width:54px;height:54px;min-height:54px;border-radius:50%;border:2px solid #d4a017;background:#06264d;color:#ffcf4d;font-size:38px;font-weight:900;line-height:1;display:grid;place-items:center;box-shadow:0 8px 24px rgba(6,38,77,.55);cursor:pointer;padding:0 3px 4px 0;-webkit-tap-highlight-color:transparent}
+#fvBackArrow:active{transform:scale(.94)}
+#fvBackArrow.fv-back-off{opacity:.35}
+html:fullscreen,html:fullscreen body{height:100dvh}
+html:fullscreen #app{min-height:100dvh}
+@media print{#fvBackArrow{display:none!important}}
+</style>
+<button id="fvBackArrow" type="button" aria-label="Back one step" title="Back">&#8249;</button>
+<script>
+(function(){
+  /* ===== always fullscreen + back arrow one step (v30) =====
+     Browsers only allow fullscreen after a user gesture, so the first
+     tap/click/key anywhere enters fullscreen, and if fullscreen is
+     exited the next tap re-enters it. The installed app also opens in
+     fullscreen via the manifest display mode. */
+  function enterFs(){
+    if(document.fullscreenElement||document.webkitFullscreenElement)return;
+    var el=document.documentElement;
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req)return;
+    try{var r=req.call(el,{navigationUI:"hide"});if(r&&r.catch)r.catch(function(){try{req.call(el);}catch(e){}});}
+    catch(e){try{req.call(el);}catch(e2){}}
+  }
+  function fsGesture(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest("#fsBtn,[data-viewer-fs],.viewer-fs-exit"))return;
+    enterFs();
+  }
+  document.addEventListener("pointerdown",fsGesture,true);
+  document.addEventListener("touchend",fsGesture,true);
+  document.addEventListener("keydown",fsGesture,true);
+  enterFs();
+
+  /* Back arrow: exactly one step back to the previous screen. */
+  var stack=[location.hash||"#/"],backNav=false;
+  var btn=document.getElementById("fvBackArrow");
+  function cur(){return location.hash||"#/";}
+  function paint(){btn.classList.toggle("fv-back-off",stack.length<2&&(cur()==="#/"||cur()==="#"));}
+  window.addEventListener("hashchange",function(){
+    var h=cur();
+    if(backNav){backNav=false;}
+    else if(stack.length>1&&stack[stack.length-2]===h){stack.pop();}
+    else if(stack[stack.length-1]!==h){stack.push(h);if(stack.length>100)stack.shift();}
+    paint();
+  });
+  btn.addEventListener("click",function(){
+    var week=document.querySelector(".cal-week-open");
+    if(week){var c=week.querySelector(".cal-week-close");if(c){c.click();return;}week.remove();return;}
+    var ov=document.getElementById("overlay");
+    if(ov&&ov.classList.contains("open")){ov.classList.remove("open");return;}
+    if(stack.length>1){
+      stack.pop();
+      var target=stack[stack.length-1];
+      if(target===cur()){paint();return;}
+      backNav=true;location.hash=target;
+    }else if(cur()!=="#/"&&cur()!=="#"){
+      backNav=true;stack=["#/"];location.hash="#/";
+    }
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
+
 </html>

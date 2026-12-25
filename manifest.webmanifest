@@ -5,13 +5,27 @@
   "id": "./",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#071a38",
   "theme_color": "#071a38",
   "lang": "en",
   "icons": [
-    { "src": "icon.svg?v=29", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon.svg?v=29", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "icon.svg?v=30",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg?v=30",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
