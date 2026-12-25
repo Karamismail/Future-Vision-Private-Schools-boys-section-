@@ -4466,6 +4466,11 @@ function renderHome(){
    +"<div class='hero-actions'><button class='btn btn-orange' id='openBookBtn'>"+IC.book.replace("<svg","<svg width='23' height='23'")+" Open Book Pages</button>"
    +"<button class='btn btn-white' id='openIndexBtn'>"+IC.menu.replace("<svg","<svg width='21' height='21'")+" Index</button></div>"
    +"</div><div class='seal'>"+sealSVG(104)+"</div></div></section>"
+   +"<a href='https://drive.google.com/file/d/1lEgv7NhyLJ364YkB1_KPZHb0B-OD4lyn/view?usp=drivesdk' target='_blank' rel='noopener' style='display:flex;align-items:center;gap:16px;margin:14px 0;padding:18px 20px;border-radius:22px;background:#ff7a00;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(224,82,0,.35)'>"
+   +"<span style='flex:0 0 auto;width:58px;height:72px;border-radius:8px;background:#fff;color:#ff7a00;display:grid;place-items:center;font-weight:900;font-size:15px;text-align:center;line-height:1.15'>ELA<br>Practice</span>"
+   +"<span style='flex:1;min-width:0'><b style='display:block;font-size:22px;line-height:1.2'>ELA Practice · Blackline Masters · KSA Edition</b>"
+   +"<small style='display:block;font-size:15px;font-weight:700;margin-top:4px'>Grade 3 Book · Grammar · Phonics · Spelling · Vocabulary · Handwriting</small></span>"
+   +"<span style='flex:0 0 auto;background:#fff;color:#e05200;font-weight:900;padding:12px 18px;border-radius:999px;font-size:16px'>Open Book ›</span></a>"
    +"<div class='la-sections'>"
    +"<button class='la-section-card' data-la-section='reading' style='background:linear-gradient(140deg,#ff8a1e,#e05200)'>"
    +"<span class='ic'>"+IC.reading+"</span><h3>Reading</h3>"
@@ -10463,7 +10468,7 @@ render();
 </script>
 <script>
 (function(){
-  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv32")){fvReloaded=true;sessionStorage.setItem("fv32","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=32",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
+  if("serviceWorker" in navigator){var hadCtrl=!!navigator.serviceWorker.controller;var fvReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtrl&&!fvReloaded&&!sessionStorage.getItem("fv33")){fvReloaded=true;sessionStorage.setItem("fv33","1");location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=32",{updateViaCache:"none"}).then(function(r){function upd(){try{r.update();}catch(e){}if(r.waiting)r.waiting.postMessage("SKIP_WAITING");}upd();setInterval(upd,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");});});}).catch(function(){});});}
   var deferred=null;
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
   if(standalone)return;

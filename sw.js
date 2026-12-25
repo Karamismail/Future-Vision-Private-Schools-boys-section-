@@ -1,4 +1,4 @@
-const CACHE="future-vision-v32";
+const CACHE="future-vision-v33";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./logo.svg","./building.svg"];
 self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting();});
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()))});
